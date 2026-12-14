@@ -27,8 +27,12 @@ public class Link extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Link link)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Link link)) {
+            return false;
+        }
         return Objects.equals(text, link.text) && Objects.equals(url, link.url);
     }
 

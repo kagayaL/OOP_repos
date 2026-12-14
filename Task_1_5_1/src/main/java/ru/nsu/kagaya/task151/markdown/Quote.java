@@ -24,8 +24,12 @@ public class Quote extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Quote quote)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Quote quote)) {
+            return false;
+        }
         return Objects.equals(content, quote.content);
     }
 

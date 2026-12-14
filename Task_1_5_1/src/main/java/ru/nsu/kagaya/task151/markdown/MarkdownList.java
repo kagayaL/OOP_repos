@@ -27,7 +27,7 @@ public class MarkdownList extends Element {
         for (int i = 0; i < items.size(); i++) {
             Element item = items.get(i);
             String prefix = isOrdered ? (i + 1) + ". " : "- ";
-            // Если внутри списка вложен другой список, добавляем отступ
+            // Если внутри списка другой список, добавляем отступ
             String itemStr = item.toString().replace("\n", "\n  ");
             sb.append(prefix).append(itemStr);
             if (i < items.size() - 1) {
@@ -39,8 +39,12 @@ public class MarkdownList extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof MarkdownList that)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof MarkdownList that)) {
+            return false;
+        }
         return isOrdered == that.isOrdered && Objects.equals(items, that.items);
     }
 

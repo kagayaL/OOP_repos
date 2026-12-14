@@ -27,8 +27,12 @@ public class Image extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Image image)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Image image)) {
+            return false;
+        }
         return Objects.equals(altText, image.altText) && Objects.equals(url, image.url);
     }
 

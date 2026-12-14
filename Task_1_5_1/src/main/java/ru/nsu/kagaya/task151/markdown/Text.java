@@ -24,8 +24,12 @@ public class Text extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         Text text = (Text) o;
         return Objects.equals(content, text.content);
     }
@@ -55,13 +59,19 @@ public class Text extends Element {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof PlainText plainText)) return false;
+            if (this == o) {
+                return true;
+            }
+            if (!(o instanceof PlainText plainText)) {
+                return false;
+            }
             return Objects.equals(value, plainText.value);
         }
 
         @Override
-        public int hashCode() { return Objects.hash(value); }
+        public int hashCode() {
+            return Objects.hash(value);
+        }
     }
 
     /**
@@ -73,7 +83,9 @@ public class Text extends Element {
          *
          * @param text текст.
          */
-        public Bold(String text) { super(text); }
+        public Bold(String text) {
+            super(text);
+        }
 
         @Override
         public String toString() {

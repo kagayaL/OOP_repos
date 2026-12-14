@@ -27,8 +27,12 @@ public class Heading extends Element {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Heading heading)) return false;
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Heading heading)) {
+            return false;
+        }
         return level == heading.level && Objects.equals(content, heading.content);
     }
 
